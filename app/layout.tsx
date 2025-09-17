@@ -10,7 +10,7 @@ import { AuthProvider } from "@/hooks/use-auth"
 export const metadata: Metadata = {
   title: "OAU Electricity Billing System",
   description: "Automated Electricity Billing System for Obafemi Awolowo University",
-  generator: "v0.app",
+  generator: "create-next-app",
 }
 
 export default function RootLayout({
