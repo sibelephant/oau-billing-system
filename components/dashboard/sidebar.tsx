@@ -1,0 +1,70 @@
+"use client"
+
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { Home, Zap, FileText, CreditCard, BarChart3, Settings, X } from "lucide-react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+
+interface SidebarProps {
+  isOpen?: boolean
+  onClose?: () => void
+}
+
+const navigation = [
+  { name: "Overview", href: "/dashboard", icon: Home },
+  { name: "My Meters", href: "/dashboard/meters", icon: Zap },
+  { name: "Bills", href: "/dashboard/bills", icon: FileText },
+  { name: "Payments", href: "/dashboard/payments", icon: CreditCard },
+  { name: "Usage Analytics", href: "/dashboard/analytics", icon: BarChart3 },
+  { name: "Settings", href: "/dashboard/settings", icon: Settings },
+]
+
+export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
+  const pathname = usePathname()
+
+  return (
+    <>
+      {/* Mobile overlay */}
+      {isOpen && <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={onClose} />}
+
+      {/* Sidebar */}
+      <aside
+        className={cn(
+          "fixed left-0 top-0 z-50 h-full w-64 bg-sidebar border-r border-sidebar-border transform transition-transform duration-200 ease-in-out md:relative md:translate-x-0",
+          isOpen ? "translate-x-0" : "-translate-x-full",
+        )}
+      >
+        <div className="flex items-center justify-between p-4 border-b border-sidebar-border">
+          <div className="flex items-center gap-2">
+            <div className="electricity-gradient p-2 rounded-lg">
+              <Zap className="h-5 w-5 text-white" />
+            </div>
+            <span className="font-semibold text-sidebar-foreground">OAU Billing</span>
+          </div>
+          <Button variant="ghost" size="sm" onClick={onClose} className="md:hidden">
+            <X className="h-4 w-4" />
+          </Button>
+        </div>
+
+        <nav className="p-4 space-y-2">
+          {navigation.map((item) => {
+            const isActive = pathname === item.href
+            return (
+              <Link key={item.name} href={item.href}>
+                <Button
+                  variant={isActive ? "default" : "ghost"}
+                  className={cn("w-full justify-start gap-3", isActive && "electricity-gradient text-white")}
+                  onClick={onClose}
+                >
+                  <item.icon className="h-4 w-4" />
+                  {item.name}
+                </Button>
+              </Link>
+            )
+          })}
+        </nav>
+      </aside>
+    </>
+  )
+}
